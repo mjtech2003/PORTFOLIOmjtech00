@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-warm: var(--warm);
+  --color-rail: var(--rail);
+  --color-rail-ink: var(--rail-ink);
+  --color-rail-muted: var(--rail-muted);
+}
+
+/* Palette: Zambian emerald and malachite greens, with the flag's orange as the one warm accent. */
+:root {
+  --bg: #eef1ec;
+  --surface: #f8faf7;
+  --ink: #13201a;
+  --muted: #4f5f56;
+  --line: #d3dcd3;
+  --accent: #0b6b4d;
+  --accent-ink: #ffffff;
+  --warm: #e8730c;
+  --rail: #0a2f25;
+  --rail-ink: #e2efe8;
+  --rail-muted: #9bbcab;
+  /* mjtech00 logo colours (used by components/Logo.tsx) */
+  --logo-ink: #0f1512;
+  --logo-a: #094a30;
+  --logo-b: #0e7a4b;
+  --logo-c: #2fb26a;
+  --logo-node: #0b5d3b;
+  --logo-halo: var(--surface);
+  --logo-lime: #b6f23a;
+  --logo-jdot: #8fd11f;
+}
+.dark {
+  --bg: #0d1411;
+  --surface: #141e19;
+  --ink: #e6eee8;
+  --muted: #9aab9f;
+  --line: #25332b;
+  --accent: #3fd4a0;
+  --accent-ink: #06231a;
+  --rail: #09130f;
+  --rail-ink: #dbe8e0;
+  --rail-muted: #8ea597;
+  --logo-ink: #e8f3ec;
+  --logo-a: #1b8f5e;
+  --logo-b: #34b57a;
+  --logo-c: #6fd39b;
+  --logo-node: #3fbf82;
+  --logo-jdot: #b6f23a;
+}
+/* The sidebar is dark in both themes, so the logo always uses the light-on-dark colours there. */
+.rail {
+  --logo-ink: #e8f3ec;
+  --logo-a: #1b8f5e;
+  --logo-b: #34b57a;
+  --logo-c: #6fd39b;
+  --logo-node: #3fbf82;
+  --logo-halo: var(--rail);
+  --logo-jdot: #b6f23a;
+}
+
+html, body { height: 100%; }
+body {
+  @apply bg-bg font-sans text-ink antialiased;
+  overflow: hidden; /* the app never scrolls as a page; only the content pane does */
+  overscroll-behavior: none;
+}
+h1, h2, h3 { font-family: var(--font-display); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.rail :focus-visible { outline-color: #fff; }
+
+.view-enter { animation: view-in 0.22s ease-out; }
+@keyframes view-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .view-enter { animation: none; } }
+
+.dots { background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px); background-size: 18px 18px; }
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-plus { transform: rotate(45deg); }
