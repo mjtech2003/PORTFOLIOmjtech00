@@ -1,4 +1,4 @@
-# Portfolio: Next.js app for Vercel
+# Portfolio: Next.js app for Cloudflare Workers
 
 App-style developer portfolio built to win clients and job offers. Next.js 16 (App Router), TypeScript, Tailwind CSS 4.
 Real URLs for every page (`/work/mulimo`), search and share-preview metadata, and a contact form that emails you.
@@ -19,15 +19,26 @@ npm run dev        # http://localhost:3000
 npm run build      # production build
 ```
 
-## 3. Deploy on Vercel
-1. Push this folder to a GitHub repository.
-2. On vercel.com choose **Add New → Project**, import the repo, and press **Deploy** (no settings needed).
-3. In **Project → Settings → Environment Variables** add the variables from `.env.example`, then redeploy:
-   - `NEXT_PUBLIC_SITE_URL`: your live address, e.g. `https://yourname.vercel.app` or your own domain.
-   - `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`: so the contact form lands in your inbox (free account at resend.com).
-     Until these are set, the form opens the visitor's email app instead of failing.
-4. Optional: add your own domain under **Settings → Domains**.
-5. After launch, submit `https://your-address/sitemap.xml` in Google Search Console.
+## 3. Deploy on Cloudflare (Workers)
+This site uses Cloudflare **Workers** (via the OpenNext adapter), not Pages: it has an API route (`/api/contact`) and a server-rendered `/contact` page, and Cloudflare now recommends Workers for full-stack Next.js.
+
+**Option A: connect GitHub (recommended, auto-deploys on every push)**
+1. Push this folder to GitHub.
+2. Cloudflare dashboard → **Workers & Pages → Create → Import a repository** → pick the repo.
+3. Build command: `npx opennextjs-cloudflare build`  Deploy command: `npx opennextjs-cloudflare deploy`
+4. **Settings → Variables and Secrets**: add `NEXT_PUBLIC_SITE_URL` (also as a *build* variable, it is baked in at build time), `RESEND_API_KEY` (secret), `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`.
+5. Optional: **Settings → Domains & Routes** to attach your own domain.
+
+**Option B: from your computer**
+```bash
+npx wrangler login
+npm run deploy      # builds and uploads
+npx wrangler secret put RESEND_API_KEY
+```
+Preview locally on the Workers runtime with `npm run preview` (copy `.dev.vars.example` to `.dev.vars` first).
+
+The Worker name is in `wrangler.jsonc` (`"name": "portfolio"`), which also sets the default address `portfolio.<your-subdomain>.workers.dev`.
+After launch, submit `https://your-address/sitemap.xml` in Google Search Console.
 
 ## Structure
 ```

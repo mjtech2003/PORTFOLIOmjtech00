@@ -1,0 +1,5 @@
+# Local preview with `npm run preview` (copy to .dev.vars). Production values go in the Cloudflare dashboard.
+NEXTJS_ENV=development
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=you@example.com
+CONTACT_FROM_EMAIL=Portfolio <onboarding@resend.dev>
